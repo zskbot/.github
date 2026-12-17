@@ -1,49 +1,59 @@
-
-
 <p align="center">
-  <img src="https://user-images.githubusercontent.com/139819/199528006-bc534966-4aee-45da-8d1e-0e71b97a56b3.png" />
+  <img src="assets/ITermux-ios.png.png" alt="ITermux — iOS Terminal, SSH and SFTP" width="560">
 </p>
 
-## 👋 Hey Octokit friends!
+<p align="center">
+  <img src="assets/itermux-app-icon.svg" alt="ITermux app icon" width="160">
+</p>
 
-We're glad you're here! This is where we host all of our Official[^1] SDKs for the GitHub API.
+# ITermux
 
-Currently, GitHub maintains SDKs for the following languages/frameworks/platforms:
-- [JavaScript](https://github.com/octokit?language=javascript#org-profile-repositories) / [TypeScript](https://github.com/octokit?language=typescript#org-profile-repositories)
-- [C# / .NET](https://github.com/octokit?language=c%23#org-profile-repositories)
-- [Ruby](https://github.com/octokit?language=ruby#org-profile-repositories)
-- [Terraform provider](https://github.com/integrations/terraform-provider-github)
+ITermux is a native iOS terminal app with a hybrid architecture: a sandboxed offline local command runtime, with secure remote SSH access under active development.
 
-We also have 2 SDKs that are Generated from [GitHub's OpenAPI descriptions](https://github.com/github/rest-api-description)!
-- [C# / .NET](https://github.com/octokit/dotnet-sdk)
-- [Go](https://github.com/octokit/go-sdk)
+> Current milestone: v0.2 SSH runtime foundations. SwiftTerm rendering, password-based Citadel SSH, host-key fingerprint pinning, SFTP adapter foundations and the Xcode AppIcon asset catalog are present on the feature branch. Interactive iOS PTY, real-server SFTP verification and physical-device validation remain incomplete. The Connections screen now collects SSH credentials, stores the password in device-only Keychain, and displays first-use or changed-host fingerprint challenges for explicit confirmation. The latest AppIcon changes are awaiting GitHub Actions verification.
 
-If you're new here, please take a moment to get familiar with how our communities get stuff done - hopefully, you'll consider being part of the amazing things happening here.
-If you're already a contributor we can't thank you enough for being part of making our communities what they are!  Thank you for all that you do.
+## v0.1 features
+- SwiftUI iOS app with Terminal, Files, Connections and Settings tabs.
+- Local built-in command interpreter: help, pwd, ls, cd, mkdir, touch, cat, echo, cp, mv, rm, clear.
+- Local file operations confined to the app's ITermux documents directory.
+- Command history navigation, bounded terminal scrollback and error output.
+- Swift Package core with XCTest source.
 
-## Code of conduct
+## Open the app
+1. Open `ITermux.xcodeproj` in Xcode 16 or later.
+2. Select the `ITermux` scheme and an iOS 17+ simulator or connected iPhone.
+3. Choose a valid signing team for a physical device.
+4. Build and run.
 
-Open source projects can be amazing things and while the source code they provide is an important component of the project
-it's definitely not the only thing that makes it amazing... you are!
+The app uses a local Swift package at the repository root (`Package.swift`). The local runtime works without an SSH server or backend.
 
-Practice kindness, be welcoming, and always assume that we all have something to learn. Take a minute to read more about our [code of conduct](../CODE_OF_CONDUCT.md).
+## Run core tests
+From a Mac with Swift 6 toolchain:
 
-## How we work
+```bash
+swift test
+```
 
-### Contributing
-While each community in our collection of Octokit communities is unique and has its own individuality, we have standard approaches across all of our repos
-to lower barriers to entry and reduce the friction of getting things done. Make sure to have a look at each repository's `CONTRIBUTING` docs above when
-making contributions. 
+## Local command examples
+```sh
+help
+pwd
+mkdir notes
+touch notes/todo.txt
+ls notes
+cat notes/todo.txt
+echo hello ITermux
+```
 
-### Team and Community processes
-- For more information on how our **team prioritizes** and responds to issues, PRs, and discussions, please see [this document](../community/prioritization_response.md).
-- For more information on how our community works around **Pull Requests** and **Issues**, please see [this document](../community/commits_pr_conventions.md).
-- For more information on how we handle **breaking changes**, please see [this document](../community/breaking_changes.md).
+Absolute-looking paths are interpreted relative to the ITermux sandbox root. Path traversal outside that root is rejected. The local interpreter is intentionally not a POSIX shell: no pipes, redirection, shell expansion, package manager, Linux kernel, root access or arbitrary executable launching.
 
+## Branding assets
+- [App icon (SVG)](assets/branding/itermux-app-icon.svg)
+- Xcode AppIcon asset catalog: `ITermux/Assets.xcassets/AppIcon.appiconset`
+- [Wordmark (SVG)](assets/branding/itermux-wordmark.svg)
 
-Lastly, we really wanted to thank all of you for being amazing and helping to both improve our communities and code! ❤️
+## Architecture
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/MVP_PLAN.md](docs/MVP_PLAN.md) and [docs/SECURITY.md](docs/SECURITY.md). SSH authentication, host-key verification and the fingerprint confirmation UI are present on the feature branch. The iOS PTY channel adapter, end-to-end SSH/SFTP tests and physical iPhone validation remain in progress. See [iOS PTY implementation path](docs/ios-pty-implementation.md).
 
-
-[^1]: Official just means GitHub and folks from GitHub support and maintain these libraries on an ongoing basis.
-You can check out some of the other amazing SDKs created and maintained by the community [here](https://docs.github.com/en/rest/overview/libraries)!
-
+## License
+See [LICENSE](LICENSE). Third-party dependency licenses and attribution must be reviewed before adding dependencies.
